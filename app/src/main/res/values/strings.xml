@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">MeteoDenik</string>
+    <string name="greeting">Meteo deník — %1$s</string>
+    <string name="button_refresh">Načíst počasí</string>
 </resources>
