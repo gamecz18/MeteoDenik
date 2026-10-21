@@ -13,6 +13,7 @@ sealed interface StavPrehledu {
     data class Hotovo(val mesta: List<Mesto>) : StavPrehledu
 }
 
+
 class Prehled(private val mesta: List<Mesto>) {
     val stav: StavPrehledu = StavPrehledu.Hotovo(mesta)
 
