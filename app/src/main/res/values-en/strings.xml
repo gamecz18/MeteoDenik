@@ -21,4 +21,8 @@
     <string name="poloha_neznama">Location is not known yet. Try again in a moment.</string>
     <string name="poloha_obnovit">Reload location</string>
     <string name="poloha_stav">Card state: %1$s</string>
+    <string name="stav_neznamy">not asked yet</string>
+    <string name="stav_odmitnuto">denied</string>
+    <string name="stav_odmitnuto_natrvalo">permanently denied</string>
+    <string name="stav_udeleno">granted</string>
 </resources>

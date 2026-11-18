@@ -25,4 +25,8 @@
     <string name="poloha_neznama">Poloha zatím není známá. Zkuste to za chvíli znovu.</string>
     <string name="poloha_obnovit">Načíst polohu znovu</string>
     <string name="poloha_stav">Stav karty: %1$s</string>
+    <string name="stav_neznamy">zatím nedotázáno</string>
+    <string name="stav_odmitnuto">odmítnuto</string>
+    <string name="stav_odmitnuto_natrvalo">odmítnuto natrvalo</string>
+    <string name="stav_udeleno">povoleno</string>
 </resources>

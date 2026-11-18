@@ -8,6 +8,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
 import android.provider.Settings
+import androidx.annotation.StringRes
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -45,7 +46,12 @@ import cz.g18.meteodenik.R
 private const val OPRAVNENI_POLOHA = Manifest.permission.ACCESS_COARSE_LOCATION
 
 // Čtyři stavy místo Boolean: „ještě jsem se neptal“ a „zamítnuto natrvalo“ jsou dvě různé věci.
-enum class StavOpravneni { NEZNAMY, ODMITNUTO, ODMITNUTO_NATRVALO, UDELENO }
+enum class StavOpravneni(@StringRes val popis: Int) {
+    NEZNAMY(R.string.stav_neznamy),
+    ODMITNUTO(R.string.stav_odmitnuto),
+    ODMITNUTO_NATRVALO(R.string.stav_odmitnuto_natrvalo),
+    UDELENO(R.string.stav_udeleno)
+}
 
 private fun maOpravneni(context: Context): Boolean =
     ContextCompat.checkSelfPermission(context, OPRAVNENI_POLOHA) ==
@@ -200,7 +206,7 @@ fun PolohaKarta(
             }
             // Řádek se stavem: na snímcích pro 6.2 je hned vidět, o který ze čtyř stavů jde.
             Text(
-                text = stringResource(R.string.poloha_stav, stav.name),
+                text = stringResource(R.string.poloha_stav, stringResource(stav.popis)),
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace
             )
