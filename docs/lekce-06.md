@@ -19,7 +19,7 @@ Oprávnění `ACCESS_COARSE_LOCATION` (přibližná poloha stačí na určení m
 | Stav | Co uživatel vidí | Snímek |
 |---|---|---|
 | NEZNAMY | tlačítko Zjistit polohu, po klepnutí systémový dialog | ![](lekce-06/screenshots/6-2-1-neznamy.png) |
-| ODMITNUTO | po prvním odmítnutí tlačítko, po klepnutí vlastní vysvětlení s tlačítkem Pokračovat | ![](lekce-06/screenshots/6-2-2-odmitnuto.png) ![](lekce-06/screenshots/6-2-2-vysvetleni.png) |
+| ODMITNUTO | po prvním odmítnutí tlačítko, po klepnutí vlastní vysvětlení s tlačítkem Pokračovat | ![](lekce-06/screenshots/6-2-2-odmitnuto.png) |
 | ODMITNUTO_NATRVALO | text, že se systém už nezeptá, a tlačítko Otevřít nastavení (stránka této aplikace) | ![](lekce-06/screenshots/6-2-3-odmitnuto-natrvalo.png) |
 | UDELENO | souřadnice z poslední známé polohy; když je `null`, text „Poloha zatím není známá“ a tlačítko pro nové načtení | ![](lekce-06/screenshots/6-2-4-udeleno.png) |
 
