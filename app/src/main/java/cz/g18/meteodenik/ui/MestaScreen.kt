@@ -97,11 +97,11 @@ fun MestoKarta(
                 )
             }
 
-            // IconButton má cíl dotyku 48 dp, i když je ikona jen 24 dp.
+            // Karta neví, jak se maže: jen zavolá onSmazat. IconButton má cíl dotyku 48 dp.
             IconButton(onClick = onSmazat) {
                 Icon(
                     painter = painterResource(R.drawable.ic_smazat),
-                    contentDescription = stringResource(R.string.mesto_smazat, mesto.nazev)
+                    contentDescription = stringResource(R.string.mesto_smazat_popis, mesto.nazev)
                 )
             }
         }
@@ -118,7 +118,7 @@ internal val ukazkovaMesta = listOf(
 @Composable
 fun PridatMestoRadek(
     nazev: String,
-    jeDuplicitni: Boolean,
+    jeChyba: Boolean,
     onNazevChange: (String) -> Unit,
     onPridat: () -> Unit,
     modifier: Modifier = Modifier
@@ -132,9 +132,9 @@ fun PridatMestoRadek(
             onValueChange = onNazevChange,
             label = { Text(stringResource(R.string.mesto_pole_label)) },
             singleLine = true,
-            isError = jeDuplicitni,
-            supportingText = if (jeDuplicitni) {
-                { Text(stringResource(R.string.mesto_duplicitni, nazev.trim())) }
+            isError = jeChyba,
+            supportingText = if (jeChyba) {
+                { Text(stringResource(R.string.mesto_duplikat)) }
             } else {
                 null
             },
@@ -143,8 +143,8 @@ fun PridatMestoRadek(
         Spacer(modifier = Modifier.width(12.dp))
         Button(
             onClick = onPridat,
-            enabled = nazev.isNotBlank() && !jeDuplicitni,
-            // Tlačítko v úrovni pole, ne pod ním, i když pole ukazuje chybu.
+            enabled = nazev.isNotBlank(),
+            // Tlačítko zůstane v úrovni pole, i když pole pod sebou ukazuje chybu.
             modifier = Modifier.padding(top = 8.dp)
         ) {
             Text(text = stringResource(R.string.mesto_pridat))
@@ -156,7 +156,7 @@ fun PridatMestoRadek(
 @Composable
 fun MestaSeznam(
     mesta: List<Mesto>,
-    onSmazat: (Mesto) -> Unit,
+    onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (mesta.isEmpty()) {
@@ -176,7 +176,8 @@ fun MestaSeznam(
                 items = mesta,
                 key = { mesto -> mesto.id }
             ) { mesto ->
-                MestoKarta(mesto = mesto, onSmazat = { onSmazat(mesto) })
+                // id doplní až seznam, karta o něm nic neví.
+                MestoKarta(mesto = mesto, onSmazat = { onSmazatMesto(mesto.id) })
             }
         }
     }
@@ -188,10 +189,10 @@ fun MestaSeznam(
 fun MestaObsah(
     mesta: List<Mesto>,
     novyNazev: String,
-    jeDuplicitni: Boolean,
+    jeChyba: Boolean,
     onNovyNazevChange: (String) -> Unit,
     onPridatMesto: () -> Unit,
-    onSmazatMesto: (Mesto) -> Unit,
+    onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -214,19 +215,19 @@ fun MestaObsah(
             Spacer(modifier = Modifier.height(8.dp))
             PridatMestoRadek(
                 nazev = novyNazev,
-                jeDuplicitni = jeDuplicitni,
+                jeChyba = jeChyba,
                 onNazevChange = onNovyNazevChange,
                 onPridat = onPridatMesto
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             if (mesta.isNotEmpty()) {
                 Text(
-                    text = pluralStringResource(R.plurals.pocet_mest, mesta.size, mesta.size),
+                    text = pluralStringResource(R.plurals.mesta_pocet, mesta.size, mesta.size),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            MestaSeznam(mesta = mesta, onSmazat = onSmazatMesto)
+            MestaSeznam(mesta = mesta, onSmazatMesto = onSmazatMesto)
         }
     }
 }
@@ -238,27 +239,33 @@ fun MestaObrazovka(modifier: Modifier = Modifier) {
     // V lekci 08 převezme seznam měst ViewModel; komponenty pod ní se nezmění.
     var novyNazev by rememberSaveable { mutableStateOf("") }
     var mesta by remember { mutableStateOf(ukazkovaMesta) }
-
-    // Odvozená hodnota, ne další stav: spočítá se znovu při každé změně pole nebo seznamu.
-    val jeDuplicitni = mesta.any { it.nazev.equals(novyNazev.trim(), ignoreCase = true) }
+    var jeDuplikat by rememberSaveable { mutableStateOf(false) }
 
     MestaObsah(
         mesta = mesta,
         novyNazev = novyNazev,
-        jeDuplicitni = jeDuplicitni,
-        onNovyNazevChange = { novyNazev = it },
+        jeChyba = jeDuplikat,
+        onNovyNazevChange = {
+            novyNazev = it
+            jeDuplikat = false          // uživatel začal text měnit, chyba už neplatí
+        },
         onPridatMesto = {
             val nazev = novyNazev.trim()
-            if (nazev.isNotEmpty() && !jeDuplicitni) {
-                mesta = mesta + Mesto(
-                    id = (mesta.maxOfOrNull { it.id } ?: 0) + 1,
-                    nazev = nazev,
-                    teplotaC = null
-                )
-                novyNazev = ""
+            if (nazev.isNotEmpty()) {
+                // Duplicita bez ohledu na velikost písmen a mezery okolo: nepřidá se.
+                if (mesta.any { it.nazev.equals(nazev, ignoreCase = true) }) {
+                    jeDuplikat = true
+                } else {
+                    mesta = mesta + Mesto(
+                        id = (mesta.maxOfOrNull { it.id } ?: 0) + 1,
+                        nazev = nazev,
+                        teplotaC = null
+                    )
+                    novyNazev = ""
+                }
             }
         },
-        onSmazatMesto = { smazane -> mesta = mesta - smazane },
+        onSmazatMesto = { id -> mesta = mesta.filterNot { it.id == id } },
         modifier = modifier
     )
 }
@@ -282,11 +289,11 @@ private fun MestoKartaPreview() {
 private fun PridatMestoRadekPreview() {
     MeteoDenikTheme {
         Column(modifier = Modifier.padding(16.dp)) {
-            PridatMestoRadek(nazev = "", jeDuplicitni = false, onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "", jeChyba = false, onNazevChange = {}, onPridat = {})
             Spacer(modifier = Modifier.height(16.dp))
-            PridatMestoRadek(nazev = "Otrokovice", jeDuplicitni = false, onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "Otrokovice", jeChyba = false, onNazevChange = {}, onPridat = {})
             Spacer(modifier = Modifier.height(16.dp))
-            PridatMestoRadek(nazev = "Brno", jeDuplicitni = true, onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "Brno", jeChyba = true, onNazevChange = {}, onPridat = {})
         }
     }
 }
@@ -299,7 +306,7 @@ private fun MestaObsahPreview() {
         MestaObsah(
             mesta = ukazkovaMesta,
             novyNazev = "Otrokovice",
-            jeDuplicitni = false,
+            jeChyba = false,
             onNovyNazevChange = {},
             onPridatMesto = {},
             onSmazatMesto = {}
@@ -309,12 +316,12 @@ private fun MestaObsahPreview() {
 
 @Preview(name = "Obrazovka, duplicitní název", showBackground = true)
 @Composable
-private fun MestaObsahDuplicitaPreview() {
+private fun MestaObsahChybaPreview() {
     MeteoDenikTheme {
         MestaObsah(
             mesta = ukazkovaMesta,
             novyNazev = "zlín",
-            jeDuplicitni = true,
+            jeChyba = true,
             onNovyNazevChange = {},
             onPridatMesto = {},
             onSmazatMesto = {}
@@ -329,7 +336,7 @@ private fun MestaObsahPrazdnaPreview() {
         MestaObsah(
             mesta = emptyList(),
             novyNazev = "",
-            jeDuplicitni = false,
+            jeChyba = false,
             onNovyNazevChange = {},
             onPridatMesto = {},
             onSmazatMesto = {}

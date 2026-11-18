@@ -11,17 +11,7 @@
     <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Temperature not known yet</string>
     <string name="mesto_avatar_popis">City badge</string>
-    <string name="mesto_smazat">Delete city %1$s</string>
-    <string name="mesto_duplicitni">%1$s is already in the list.</string>
-    <plurals name="pocet_mest">
-        <item quantity="one">%1$d city</item>
-        <item quantity="other">%1$d cities</item>
-    </plurals>
 
-    <string name="vizitka_iniciala">ES</string>
-    <string name="vizitka_jmeno">Ella Schober</string>
-    <string name="vizitka_obor">Software Engineering</string>
-    <string name="vizitka_skola">Tomas Bata University in Zlín, Faculty of Applied Informatics</string>
 
     <string name="poloha_titulek">Weather where you are</string>
     <string name="poloha_zjistit">Find my location</string>
@@ -38,4 +28,18 @@
     <string name="stav_odmitnuto">denied</string>
     <string name="stav_odmitnuto_natrvalo">permanently denied</string>
     <string name="stav_udeleno">granted</string>
+
+    <string name="mesto_duplikat">This city is already in the list.</string>
+    <string name="mesto_smazat_popis">Delete city %1$s</string>
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d city</item>
+        <item quantity="other">%1$d cities</item>
+    </plurals>
+
+    <string name="vizitka_avatar_popis">Profile badge: %1$s</string>
+    <string name="vizitka_email_popis">Email: %1$s</string>
+
+    <string name="rozbity_pocet">Number of cities: %1$d</string>
+    <string name="rozbity_smazat">Delete</string>
+    <string name="rozbity_poznamka">Temperature will be added in lesson 11</string>
 </resources>
