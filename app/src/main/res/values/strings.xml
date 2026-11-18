@@ -1,6 +1,28 @@
 <resources>
-    <string name="app_name">MeteoDenik</string>
+    <string name="app_name">MeteoDeník</string>
     <string name="mesto_nezname">Neznámé město</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
+
+    <!-- Titulek seznamu: věta s vloženým plurálem -->
+    <string name="seznam_titulek_pocet">Moje města: %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
+
+    <!-- Karta polohy (cvičení 6.2) -->
+    <string name="poloha_titulek">Počasí v místě, kde jste</string>
+    <string name="poloha_zjistit">Zjistit polohu</string>
+    <string name="poloha_vysvetleni">Přibližnou polohu (s přesností na jednotky kilometrů) potřebujeme jen k tomu, abychom vám mezi městy nabídli to, ve kterém právě jste. Přesnou polohu ani polohu na pozadí nežádáme.</string>
+    <string name="poloha_pokracovat">Pokračovat</string>
+    <string name="poloha_povolena">Poloha je povolena</string>
+    <string name="poloha_bez_opravneni">Systém se už nezeptá. Bez oprávnění k poloze vyberte město ručně, nebo polohu povolte v Nastavení.</string>
+    <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="poloha_souradnice">Šířka %1$.4f°, délka %2$.4f°</string>
+    <string name="poloha_neznama">Poloha zatím není známá. Zkuste to za chvíli znovu.</string>
+    <string name="poloha_obnovit">Načíst polohu znovu</string>
+    <string name="poloha_stav">Stav karty: %1$s</string>
 </resources>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature not available</string>
+
+    <string name="seznam_titulek_pocet">My cities: %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+
+    <string name="poloha_titulek">Weather where you are</string>
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_vysvetleni">We need your approximate location (accurate to a few kilometres) only to offer you the city you are in right now. We never ask for your precise or background location.</string>
+    <string name="poloha_pokracovat">Continue</string>
+    <string name="poloha_povolena">Location is allowed</string>
+    <string name="poloha_bez_opravneni">The system will not ask again. Without location permission, pick the city yourself, or allow location in Settings.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_souradnice">Latitude %1$.4f°, longitude %2$.4f°</string>
+    <string name="poloha_neznama">Location is not known yet. Try again in a moment.</string>
+    <string name="poloha_obnovit">Reload location</string>
+    <string name="poloha_stav">Card state: %1$s</string>
+</resources>
