@@ -4,11 +4,24 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Temperature not available</string>
 
-    <string name="seznam_titulek_pocet">My cities: %1$s</string>
-    <plurals name="pocet_zaznamu">
-        <item quantity="one">%1$d entry</item>
-        <item quantity="other">%1$d entries</item>
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesta_prazdno">No cities yet. Add the first one.</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Temperature not known yet</string>
+    <string name="mesto_avatar_popis">City badge</string>
+    <string name="mesto_smazat">Delete city %1$s</string>
+    <string name="mesto_duplicitni">%1$s is already in the list.</string>
+    <plurals name="pocet_mest">
+        <item quantity="one">%1$d city</item>
+        <item quantity="other">%1$d cities</item>
     </plurals>
+
+    <string name="vizitka_iniciala">ES</string>
+    <string name="vizitka_jmeno">Ella Schober</string>
+    <string name="vizitka_obor">Software Engineering</string>
+    <string name="vizitka_skola">Tomas Bata University in Zlín, Faculty of Applied Informatics</string>
 
     <string name="poloha_titulek">Weather where you are</string>
     <string name="poloha_zjistit">Find my location</string>

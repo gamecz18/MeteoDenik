@@ -1,13 +1,7 @@
 package cz.g18.meteodenik.model
 
 data class Mesto(
+    val id: Int,
     val nazev: String,
-    val teplota: Double
-)
-
-// Názvy měst jsou data, ne texty rozhraní, proto smějí být v kódu.
-val UKAZKOVA_MESTA = listOf(
-    Mesto("Zlín", 21.4),
-    Mesto("Brno", 23.1),
-    Mesto("Ostrava", 19.8)
+    val teplotaC: Double?   // null = teplotu ještě neznáme, doplní ji API v lekci 11
 )
