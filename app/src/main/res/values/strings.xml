@@ -49,4 +49,8 @@
     <string name="rozbity_pocet">Počet měst: %1$d</string>
     <string name="rozbity_smazat">Smazat</string>
     <string name="rozbity_poznamka">Teplotu doplníme v lekci 11</string>
+
+    <!-- Lekce 08: detail města -->
+    <string name="zpet">Zpět</string>
+    <string name="detail_mesto_nenalezeno">Toto město už v seznamu není.</string>
 </resources>

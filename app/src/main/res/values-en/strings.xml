@@ -42,4 +42,7 @@
     <string name="rozbity_pocet">Number of cities: %1$d</string>
     <string name="rozbity_smazat">Delete</string>
     <string name="rozbity_poznamka">Temperature will be added in lesson 11</string>
+
+    <string name="zpet">Back</string>
+    <string name="detail_mesto_nenalezeno">This city is no longer in the list.</string>
 </resources>
