@@ -1,5 +1,6 @@
 package cz.g18.meteodenik.ui.mesta
 
+import android.content.Intent
 import android.content.res.Configuration
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,9 +35,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.g18.meteodenik.R
+import cz.g18.meteodenik.data.CsvExport
 import cz.g18.meteodenik.data.DuvodSelhani
 import cz.g18.meteodenik.model.Mesto
 import cz.g18.meteodenik.model.MeteoZaznam
@@ -54,6 +58,9 @@ import cz.g18.meteodenik.ui.popis
 import cz.g18.meteodenik.ui.textProUzivatele
 import cz.g18.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // ---------- Karta jednoho města ----------
 @Composable
@@ -204,6 +211,10 @@ fun SeznamMestObrazovka(
     viewModel: MestaViewModel = viewModel()          // ne konstruktorem, jinak rotaci nepřežije
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val titulekVolby = stringResource(R.string.export_csv_volba)
+
     SeznamMestObsah(
         stav = stav,
         onMestoKliknuto = { id ->
@@ -213,6 +224,14 @@ fun SeznamMestObrazovka(
         // Gesto uživatele = vynucená obnova, cache Repository se obejde.
         onObnovit = { viewModel.obnov(vynutit = true) },
         onSmazatMesto = viewModel::smazMesto,
+        // Cvičení 10.1: CSV se zapíše na IO, share sheet se otevře na hlavním vlákně.
+        onExportovat = {
+            val mesta = stav.mesta                   // snímek seznamu v okamžiku klepnutí
+            scope.launch {
+                val uri = withContext(Dispatchers.IO) { CsvExport.vytvorCsv(context, mesta) }
+                context.startActivity(Intent.createChooser(CsvExport.sdilejIntent(uri), titulekVolby))
+            }
+        },
         modifier = modifier
     )
 }
@@ -225,6 +244,7 @@ private fun SeznamMestObsah(
     onMestoKliknuto: (Int) -> Unit,
     onObnovit: () -> Unit,
     onSmazatMesto: (Int) -> Unit,
+    onExportovat: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -233,6 +253,12 @@ private fun SeznamMestObsah(
             TopAppBar(
                 title = { Text(text = stringResource(R.string.mesta_titulek)) },
                 actions = {
+                    IconButton(onClick = onExportovat, enabled = stav.mesta.isNotEmpty()) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_sdilet),
+                            contentDescription = stringResource(R.string.export_csv_popis)
+                        )
+                    }
                     TextButton(onClick = onObnovit, enabled = !stav.nacitaSe) {
                         Text(stringResource(R.string.akce_obnovit))
                     }
@@ -301,7 +327,8 @@ private fun SeznamMestObsahPreview() {
             stav = MestaUiState(mesta = ukazkovaMesta, vybraneMestoId = 2),
             onMestoKliknuto = {},
             onObnovit = {},
-            onSmazatMesto = {}
+            onSmazatMesto = {},
+            onExportovat = {}
         )
     }
 }
@@ -314,7 +341,8 @@ private fun SeznamMestObsahNacitaniPreview() {
             stav = MestaUiState(mesta = ukazkovaMesta.map { it.copy(pocasi = null) }, nacitaSe = true),
             onMestoKliknuto = {},
             onObnovit = {},
-            onSmazatMesto = {}
+            onSmazatMesto = {},
+            onExportovat = {}
         )
     }
 }
@@ -327,7 +355,8 @@ private fun SeznamMestObsahChybaPreview() {
             stav = MestaUiState(mesta = ukazkovaMesta, chyba = DuvodSelhani.BEZ_PRIPOJENI),
             onMestoKliknuto = {},
             onObnovit = {},
-            onSmazatMesto = {}
+            onSmazatMesto = {},
+            onExportovat = {}
         )
     }
 }
@@ -340,7 +369,8 @@ private fun SeznamMestObsahPrazdnyPreview() {
             stav = MestaUiState(mesta = emptyList()),
             onMestoKliknuto = {},
             onObnovit = {},
-            onSmazatMesto = {}
+            onSmazatMesto = {},
+            onExportovat = {}
         )
     }
 }

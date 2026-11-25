@@ -60,6 +60,8 @@
     <string name="detail_cas_mereni">Změřeno: %1$s</string>
     <string name="akce_obnovit">Obnovit</string>
     <string name="akce_zkusit_znovu">Zkusit znovu</string>
+    <string name="export_csv_popis">Exportovat města do CSV</string>
+    <string name="export_csv_volba">Sdílet export</string>
 
     <!-- Lekce 11: popis stavu počasí (StavPocasi) -->
     <string name="pocasi_jasno">jasno</string>
