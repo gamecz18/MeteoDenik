@@ -51,6 +51,8 @@
     <string name="detail_cas_mereni">Measured: %1$s</string>
     <string name="akce_obnovit">Refresh</string>
     <string name="akce_zkusit_znovu">Try again</string>
+    <string name="export_csv_popis">Export cities to CSV</string>
+    <string name="export_csv_volba">Share export</string>
 
     <string name="pocasi_jasno">clear</string>
     <string name="pocasi_polojasno">partly cloudy</string>
